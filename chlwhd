@@ -1,0 +1,86 @@
+<div class="container">
+  <div class="tomato-icon">🍅</div>
+  <div class="timer-display">25:00</div>
+  <div class="controls">
+    <button onclick="toggleTimer()" id="actionBtn">START</button>
+    <button onclick="resetTimer()" class="reset">RESET</button>
+  </div>
+</div>
+
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+  body {
+    background-color: transparent;
+    display: flex; justify-content: center; align-items: center;
+    height: 100vh; margin: 0;
+    font-family: 'Pretendard', sans-serif;
+  }
+  .container {
+    text-align: center;
+    border: 3px solid #7CA1F7; /* 솜루션 파란색 */
+    border-radius: 25px;
+    background: white;
+    padding: 15px 30px 25px 30px;
+    width: 140px;
+    box-shadow: 0 4px 15px rgba(124, 161, 247, 0.2); 
+    position: relative;
+  }
+  .tomato-icon {
+    font-size: 24px; margin-bottom: 5px;
+    animation: floating 3s ease-in-out infinite; 
+  }
+  .timer-display {
+    font-size: 38px; font-weight: 800;
+    color: #7CA1F7; /* 숫자 파란색 */
+    margin-bottom: 15px; line-height: 1;
+  }
+  button {
+    border: none; padding: 8px 16px; border-radius: 20px;
+    font-weight: 700; cursor: pointer; font-size: 12px; transition: 0.2s;
+  }
+  #actionBtn {
+    background-color: #7CA1F7; /* 시작 파란색 */
+    color: white;
+  }
+  #actionBtn:hover { background-color: #6B90E0; transform: scale(1.05); }
+  .reset {
+    background-color: #E0E4EB; color: #7CA1F7; margin-left: 5px;
+  }
+  .reset:hover { background-color: #D1D6DE; transform: scale(1.05); }
+
+  @keyframes floating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+  }
+</style>
+
+<script>
+  let timeLeft = 1500; let timerId = null; let isRunning = false;
+  const display = document.querySelector('.timer-display');
+  const btn = document.getElementById('actionBtn');
+
+  function update() {
+    const m = Math.floor(timeLeft / 60).toString().padStart(2,'0');
+    const s = (timeLeft % 60).toString().padStart(2,'0');
+    display.textContent = `${m}:${s}`;
+  }
+  function toggleTimer() {
+    if(!isRunning) {
+      isRunning = true; btn.textContent = "STOP";
+      btn.style.backgroundColor = "#A0B8F0"; 
+      timerId = setInterval(() => {
+        timeLeft--; update();
+        if(timeLeft === 0) { clearInterval(timerId); alert("수고하셨습니다! 🍅"); resetTimer(); }
+      }, 1000);
+    } else {
+      clearInterval(timerId); isRunning = false; 
+      btn.textContent = "START"; btn.style.backgroundColor = "#7CA1F7"; 
+    }
+  }
+  function resetTimer() {
+    clearInterval(timerId); isRunning = false; timeLeft = 1500; update();
+    btn.textContent = "START"; btn.style.backgroundColor = "#7CA1F7";
+  }
+</script>
